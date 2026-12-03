@@ -1,0 +1,294 @@
+
+/* ==========================================
+   Waseda Moodle | Say Cheese! Theme
+   Vintage Blue × Cheese Yellow
+========================================== */
+
+
+/* ===== 1. 整体配色 ===== */
+
+:root {
+  --bs-primary: #176A96 !important;
+  --bs-primary-rgb: 23, 106, 150 !important;
+
+  --bs-link-color: #176A96 !important;
+  --bs-link-hover-color: #A46B43 !important;
+
+  --bs-body-color: #38291F !important;
+}
+
+
+/* ===== 2. 全页面芝士背景 ===== */
+
+html {
+  background-color: #FFF5DC !important;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 248, 226, 0.08),
+      rgba(255, 248, 226, 0.08)
+    ),
+    url("https://raw.githubusercontent.com/zhouyh223-star/moodle-theme/main/images/TScheesepic.JPG") !important;
+
+  background-size: cover !important;
+  background-position: center 35% !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+
+/* ===== 3. 清除外围背景遮挡 ===== */
+
+body,
+#page,
+#page-wrapper,
+#page-content,
+#region-main,
+#region-main-box {
+  background: transparent !important;
+}
+
+/* 课程大容器：高度透明 */
+#page.drawers .main-inner,
+#page .main-inner {
+  background: rgba(255, 245, 220, 0.12) !important;
+
+  border-radius: 14px !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 课程标题区域完全透明 */
+#page-header,
+#page-header .card,
+#page-header .card-body {
+  background: transparent !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 课程标题颜色 */
+#page-header h1 {
+  color: #38291F !important;
+  text-shadow: 0 1px 3px rgba(255, 245, 220, 0.5);
+}
+
+
+/* ===== 4. 顶部复古蓝导航栏 ===== */
+
+.navbar {
+  background: #176A96 !important;
+  border-bottom: 2px solid #F6C21B !important;
+}
+
+/* 导航文字：奶油白 */
+.navbar .nav-link,
+.navbar .nav-link:visited {
+  color: #FFF5DC !important;
+}
+
+.navbar .nav-link:hover {
+  color: #F6C21B !important;
+}
+
+/* 顶部图标 */
+.navbar .icon {
+  color: #FFF5DC !important;
+}
+
+
+/* ===== 5. 左上角 Say Cheese! Logo ===== */
+
+.navbar .navbar-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  text-decoration: none !important;
+}
+
+/* 隐藏原来的 WM 图片 */
+.navbar .navbar-brand img {
+  display: none !important;
+}
+
+.navbar .navbar-brand::before {
+  content: none !important;
+}
+
+/* 手写标题 */
+.navbar .navbar-brand::after {
+  content: "Say Cheese!" !important;
+  display: inline-block !important;
+
+  font-family:
+    "Marker Felt",
+    "Chalkboard SE",
+    cursive !important;
+
+  font-size: 36px !important;
+  font-weight: 700 !important;
+
+  color: #F6C21B !important;
+  white-space: nowrap !important;
+
+  transform: rotate(-3deg);
+}
+
+/* 小窗口 Logo */
+@media (max-width: 800px) {
+  .navbar .navbar-brand::after {
+    font-size: 25px !important;
+  }
+}
+
+
+/* ===== 6. 课程导航栏：透明无横线 ===== */
+
+.secondary-navigation {
+  position: relative !important;
+
+  background: rgba(255, 245, 220, 0.10) !important;
+  background-image: none !important;
+
+  /* 保留之前的装饰区域高度 */
+  padding-bottom: 38px !important;
+
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 内部背景与横线透明 */
+.secondary-navigation .navigation,
+.secondary-navigation .moremenu,
+.secondary-navigation .nav-tabs,
+.secondary-navigation .border-bottom {
+  background: transparent !important;
+
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 普通导航文字 */
+.secondary-navigation .nav-link {
+  color: #164E70 !important;
+  background: transparent !important;
+
+  border-color: transparent !important;
+}
+
+/* 选中标签：芝士黄 */
+.secondary-navigation .nav-link.active,
+.secondary-navigation .nav-link[aria-current="page"] {
+  background: rgba(246, 194, 27, 0.90) !important;
+  color: #38291F !important;
+  border-color: transparent !important;
+}
+
+/* 悬停 */
+.secondary-navigation .nav-link:not(.active):hover {
+  background: rgba(255, 245, 220, 0.45) !important;
+  color: #176A96 !important;
+}
+
+/* 不额外绘制装饰 */
+.secondary-navigation::before,
+.secondary-navigation::after {
+  content: none !important;
+  display: none !important;
+}
+
+
+/* ===== 7. 正文内容：保持清晰 ===== */
+
+/* 课程卡片 */
+.card,
+.course-content .activity-item {
+  background: rgba(255, 250, 237, 0.92) !important;
+
+  border-color: #E5CB9B !important;
+  border-radius: 9px !important;
+}
+
+/* 普通链接 */
+#page a:not(.btn):not(.nav-link) {
+  color: #176A96 !important;
+}
+
+#page a:not(.btn):not(.nav-link):hover {
+  color: #A46B43 !important;
+}
+
+/* 主要按钮 */
+.btn-primary {
+  background: #F6C21B !important;
+  border-color: #D5A51B !important;
+  color: #38291F !important;
+}
+
+.btn-primary:hover {
+  background: #E5AB15 !important;
+  border-color: #C28D12 !important;
+  color: #38291F !important;
+}
+
+
+/* ===== 8. 小窗口适配 ===== */
+
+@media (max-width: 700px) {
+  .secondary-navigation {
+    padding-bottom: 32px !important;
+  }
+}
+
+
+
+
+/* ===== Say Cheese! 公告卡片透明化 ===== */
+
+/* 公告外层及主体 */
+#page li.activity.modtype_forum,
+#page li.activity.modtype_forum > .activity-item,
+#page li.activity.modtype_forum .activity-grid,
+#page li.activity.modtype_forum .activity-name-area,
+#page li.activity.modtype_forum .activitytitle {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  box-shadow: none !important;
+}
+
+/* 保留公告的高度和文字 */
+#page li.activity.modtype_forum .activity-item {
+  border-color: transparent !important;
+}
+
+/* 公告文字：复古深蓝 */
+#page li.activity.modtype_forum a {
+  color: #164E70 !important;
+}
+
+
+/* ===== Say Cheese! 课程外层透明 ===== */
+
+/* 整个课程章节容器 */
+#page .course-content .section,
+#page .course-content .section .content,
+#page .course-content .course-section {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* 公告卡片本身保持透明 */
+#page li.activity.modtype_forum,
+#page li.activity.modtype_forum .activity-item,
+#page li.activity.modtype_forum .activity-grid,
+#page li.activity.modtype_forum .activity-name-area {
+  background: transparent !important;
+  box-shadow: none !important;
+}

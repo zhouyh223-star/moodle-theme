@@ -1,0 +1,256 @@
+/* ====================================================
+   Waseda Moodle | Vintage Christmas 2026
+   Merry Christmas logo + bell + garland + photo
+   Applies to domain: wsdmoodle.waseda.jp
+   Keep other Stylus themes disabled while testing.
+   ==================================================== */
+
+/* 1. Vintage Christmas color system */
+:root {
+  --bs-primary: #971E17 !important;          /* Poinsettia Red */
+  --bs-primary-rgb: 151, 30, 23 !important;
+  --bs-link-color: #470804 !important;       /* Dark Chocolate */
+  --bs-link-hover-color: #971E17 !important;
+  --bs-body-color: #372A1B !important;       /* Dark Truffle */
+}
+
+html { background-color: #F8F3EA !important; }
+
+/* 2. Christmas photo as a quiet, fixed background */
+body {
+  background-color: #F8F3EA !important;
+  background-image:
+    linear-gradient(rgba(248, 243, 234, 0.34), rgba(248, 243, 234, 0.34)),
+    url("https://raw.githubusercontent.com/zhouyh223-star/moodle-theme/main/images/TS-Christmassong.png") !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+#page, #page-wrapper, #page-content {
+  background: transparent !important;
+}
+
+/* Preserve standard Moodle widths and drawers */
+#page.drawers .main-inner,
+#page .main-inner {
+  background: rgba(248, 243, 234, 0.84) !important;
+  border-radius: 14px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Text panels remain readable */
+.card,
+.course-content .activity-item {
+  background-color: rgba(255, 249, 240, 0.95) !important;
+  border-color: #C8AD91 !important;
+  border-radius: 9px !important;
+}
+
+/* 3. Dark truffle header, contrasted with cream logo plaque */
+.navbar {
+  background: #2E301B !important;           /* Mistletoe Shadow */
+  border-bottom: 2px solid #8F6246 !important;
+}
+
+.navbar .nav-link,
+.navbar .nav-link:visited {
+  color: #FFF4E6 !important;
+}
+.navbar .nav-link:hover { color: #EBC4A2 !important; }
+
+/* Hide the WM image; preserve the original clickable home link */
+
+
+/* =====================================
+   Vintage Christmas 修复补丁
+   背景、铃铛、Merry Christmas Logo
+===================================== */
+
+
+/* ===== 1. 全页面固定背景 ===== */
+
+html {
+  background-color: #F8F3EA !important;
+
+  background-image:
+    linear-gradient(
+      rgba(248, 243, 234, 0.25),
+      rgba(248, 243, 234, 0.25)
+    ),
+    url("https://raw.githubusercontent.com/zhouyh223-star/moodle-theme/main/images/TS-Christmassong.png") !important;
+
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* 让下层页面容器不遮挡照片 */
+body,
+#page,
+#page-wrapper,
+#page-content,
+#region-main,
+#region-main-box {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* 主阅读区域保留半透明奶油白 */
+#page.drawers .main-inner,
+#page .main-inner {
+  background: rgba(248, 243, 234, 0.88) !important;
+}
+
+
+/* ===== 2. 手绘圣诞铃铛 ===== */
+
+.fa-star,
+.fa-star-o {
+  display: inline-block !important;
+
+  width: 28px !important;
+  height: 30px !important;
+  min-width: 28px !important;
+
+  background-image: url("https://raw.githubusercontent.com/zhouyh223-star/moodle-theme/main/images/christmas-bell.svg") !important;
+
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+
+  font-size: 0 !important;
+  vertical-align: middle !important;
+}
+
+/* 隐藏原始星星字形 */
+.fa-star::before,
+.fa-star-o::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* 未收藏状态稍微变淡 */
+.fa-star-o {
+  opacity: 0.55 !important;
+}
+
+
+/* ===== 3. Merry Christmas Logo ===== */
+
+/* 隐藏原本 WM 图片 */
+.navbar .navbar-brand img {
+  display: none !important;
+}
+
+/* 隐藏此前可能存在的 Logo 装饰 */
+.navbar .navbar-brand::before {
+  content: none !important;
+}
+
+/* 替换成新上传的图片 */
+.navbar .navbar-brand::after {
+  content: "" !important;
+  display: block !important;
+
+  width: 235px !important;
+  height: 55px !important;
+
+  background-image: url("https://raw.githubusercontent.com/zhouyh223-star/moodle-theme/main/images/%E3%83%A1%E3%83%AA%E3%83%BC%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9%E3%81%AE%E6%89%8B%E6%8F%8F%E3%81%8D%E3%83%AD%E3%82%B3%E3%82%99.png") !important;
+
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+}
+
+/* 小窗口适配 */
+@media (max-width: 1000px) {
+  .navbar .navbar-brand::after {
+    width: 155px !important;
+    height: 42px !important;
+  }
+}
+
+
+/* ===== 4. 统一第二版深棕色链接 ===== */
+
+#page a:not(.btn):not(.nav-link),
+#page .coursename a,
+#page .dashboard-card a {
+  color: #470804 !important;
+}
+
+#page a:not(.btn):not(.nav-link):hover {
+  color: #971E17 !important;
+}
+
+
+/* =====================================
+   Christmas Theme 视觉调整
+===================================== */
+
+
+/* ===== 1. 放大 Merry Christmas Logo ===== */
+
+.navbar .navbar-brand::after {
+  width: 380px !important;
+  height: 100px !important;
+
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* 小窗口自动缩小 */
+@media (max-width: 900px) {
+  .navbar .navbar-brand::after {
+    width: 230px !important;
+    height: 65px !important;
+  }
+}
+
+
+/* ===== 2. 课程大容器近乎透明 ===== */
+
+#page.drawers .main-inner,
+#page .main-inner {
+  background: rgba(248, 243, 234, 0.12) !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 顶部课程标题区域 */
+#page-header,
+#page-header .card,
+#page-header .card-body {
+  background: transparent !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+
+/* ===== 3. 课程导航栏半透明 ===== */
+
+.secondary-navigation {
+  background-color: rgba(248, 243, 234, 0.18) !important;
+}
+
+/* 内部背景透明 */
+.secondary-navigation .navigation,
+.secondary-navigation .moremenu,
+.secondary-navigation .nav-tabs {
+  background-color: transparent !important;
+}
+
+
+/* ===== 4. 正文卡片保持可读 ===== */
+
+.course-content .activity-item,
+.course-content .section .content {
+  background-color: rgba(255, 249, 240, 0.93) !important;
+}

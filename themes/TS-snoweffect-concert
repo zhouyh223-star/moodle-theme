@@ -1,0 +1,228 @@
+
+/* ===== TS | The Eras Tour Theme ===== */
+
+/* 1. 整体配色 */
+:root {
+  --bs-primary: #96677d !important;
+  --bs-primary-rgb: 150, 103, 125 !important;
+  --bs-link-color: #96677d !important;
+  --bs-link-hover-color: #674b5b !important;
+}
+
+html, body {
+  background-color: #eee6df !important;
+}
+
+/* 2. 演唱会背景 */
+body {
+  background-image:
+    linear-gradient(
+      rgba(243, 236, 228, 0.12),
+      rgba(243, 236, 228, 0.12)
+    ),
+    url("https://raw.githubusercontent.com/zhouyh223-star/moodle-theme/main/images/TS-%E6%BC%94%E5%94%B1%E4%BC%9A%E8%B0%A2%E5%B9%95.png") !important;
+
+  background-size: cover !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* 3. Moodle 原始布局保持不变 */
+#page,
+#page-wrapper,
+#page-content {
+  background: transparent !important;
+}
+
+
+/* 课程大容器：让照片更清晰 */
+#page.drawers .main-inner,
+#page .main-inner {
+  background: rgba(248, 244, 239, 0.22) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 14px !important;
+}
+
+/* 标题区域不再额外覆盖灰白色 */
+#page-header,
+#page-header .card,
+#page-header .card-body {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+
+
+/* 内部课程卡片 */
+.course-content .activity-item {
+  background: rgba(255, 253, 250, 0.90) !important;
+  border-radius: 9px !important;
+}
+
+/* 4. 顶部导航 */
+.navbar {
+  background: #f0e7e5 !important;
+  border-bottom: 1px solid #cfb7c0 !important;
+}
+
+/* 导航和链接 */
+.navbar .nav-link,
+a:not(.btn) {
+  color: #96677d !important;
+}
+
+a:hover {
+  color: #674b5b !important;
+}
+
+/* 主要按钮 */
+.btn-primary {
+  background-color: #66515f !important;
+  border-color: #66515f !important;
+  color: white !important;
+}
+
+/* 5. TS 手写 Logo */
+.navbar .navbar-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  text-decoration: none !important;
+}
+
+.navbar .navbar-brand img {
+  display: none !important;
+}
+
+.navbar .navbar-brand::after {
+  content: "TS" !important;
+  display: inline-block !important;
+
+  font-family: "Snell Roundhand",
+               "Apple Chancery",
+               cursive !important;
+  font-size: 42px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+
+  color: #51424e !important;
+  transform: rotate(-7deg);
+}
+
+/* 6. 飘落彩纸：公共设置 */
+html::before,
+html::after {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0;
+  pointer-events: none !important;
+  z-index: 9999;
+  background-repeat: repeat;
+}
+
+/* 第一层：粉色、香槟色彩纸 */
+html::before {
+  background-image:
+    radial-gradient(ellipse 6px 3px at 30px 45px,
+      #d9a1b3 95%, transparent),
+    radial-gradient(ellipse 4px 7px at 160px 135px,
+      #e3c9ae 95%, transparent),
+    radial-gradient(ellipse 7px 3px at 260px 290px,
+      #bb8eae 95%, transparent),
+    radial-gradient(ellipse 3px 6px at 95px 340px,
+      #f9eee5 95%, transparent),
+    radial-gradient(ellipse 6px 3px at 300px 85px,
+      #d6a0a8 95%, transparent);
+
+  background-size: 340px 440px;
+  opacity: 0.70;
+  animation: confetti-front 19s linear infinite;
+}
+
+/* 第二层：雾蓝与银白色 */
+html::after {
+  background-image:
+    radial-gradient(ellipse 5px 3px at 65px 90px,
+      #afc4d2 95%, transparent),
+    radial-gradient(ellipse 3px 6px at 245px 215px,
+      #ffffff 95%, transparent),
+    radial-gradient(ellipse 6px 3px at 350px 365px,
+      #c5bacd 95%, transparent),
+    radial-gradient(ellipse 4px 5px at 170px 430px,
+      #e3d4c4 95%, transparent);
+
+  background-size: 400px 500px;
+  opacity: 0.55;
+  animation: confetti-back 30s linear infinite;
+}
+
+/* 彩纸缓缓向下飘落 */
+@keyframes confetti-front {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 340px 880px;
+  }
+}
+
+@keyframes confetti-back {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -400px 1000px;
+  }
+}
+
+/* 减少动态效果 */
+@media (prefers-reduced-motion: reduce) {
+  html::before,
+  html::after {
+    animation: none !important;
+  }
+}
+
+
+/* ===== 7. 烟粉色玻璃课程导航栏 ===== */
+
+/* 整条导航栏 */
+.secondary-navigation {
+  background: rgba(220, 180, 198, 0.68) !important;
+  backdrop-filter: blur(9px) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(9px) saturate(115%) !important;
+  border-bottom: 1px solid rgba(95, 65, 85, 0.25) !important;
+}
+
+/* 去除内部白色背景 */
+.secondary-navigation .navigation,
+.secondary-navigation .moremenu,
+.secondary-navigation .nav-tabs {
+  background: transparent !important;
+}
+
+/* 普通标签：暗紫色文字 */
+.secondary-navigation .nav-link {
+  background: transparent !important;
+  color: #503748 !important;
+  border-color: transparent !important;
+}
+
+/* 当前选中标签 */
+.secondary-navigation .nav-link.active,
+.secondary-navigation .nav-link[aria-current="page"] {
+  background: rgba(115, 84, 105, 0.90) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+
+/* 鼠标悬停 */
+.secondary-navigation .nav-link:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+  color: #503748 !important;
+}
+
+.secondary-navigation .nav-link.active:hover {
+  background: #735469 !important;
+  color: #ffffff !important;
+}

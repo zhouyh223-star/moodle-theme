@@ -254,3 +254,180 @@ body,
 .course-content .section .content {
   background-color: rgba(255, 249, 240, 0.93) !important;
 }
+
+
+/* ===== Taylor Snowfall Effect ===== */
+
+/* 两层雪花共同设置 */
+html::before,
+html::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-repeat: repeat;
+}
+
+/* 第一层：较近、较清晰的雪 */
+html::before {
+  background-image:
+    radial-gradient(2px 2px at 35px 40px,
+      white 90%, transparent),
+    radial-gradient(3px 3px at 160px 120px,
+      white 90%, transparent),
+    radial-gradient(2px 2px at 90px 220px,
+      white 90%, transparent),
+    radial-gradient(3px 3px at 210px 270px,
+      white 90%, transparent);
+
+  background-size: 240px 300px;
+  opacity: 0.65;
+  animation: snow-near 15s linear infinite;
+}
+
+/* 第二层：更远、模糊的雪 */
+html::after {
+  background-image:
+    radial-gradient(4px 4px at 70px 80px,
+      white 80%, transparent),
+    radial-gradient(3px 3px at 290px 200px,
+      white 80%, transparent),
+    radial-gradient(4px 4px at 180px 360px,
+      white 80%, transparent);
+
+  background-size: 380px 420px;
+  opacity: 0.35;
+  filter: blur(1px);
+  animation: snow-far 23s linear infinite;
+}
+
+/* 雪花向下飘落 */
+@keyframes snow-near {
+  from { background-position: 0 0; }
+  to   { background-position: 0 900px; }
+}
+
+@keyframes snow-far {
+  from { background-position: 0 0; }
+  to   { background-position: 0 840px; }
+}
+
+/* 系统开启减少动态效果时停止飘雪 */
+@media (prefers-reduced-motion: reduce) {
+  html::before,
+  html::after {
+    animation: none !important;
+  }
+}
+
+
+/* =====================================
+   Christmas Garland
+   恢复手绘松枝与彩色灯泡
+===================================== */
+
+/* 课程导航栏 */
+.secondary-navigation {
+  position: relative !important;
+
+  /* 保留淡淡的透明玻璃质感 */
+  background-color: rgba(248, 243, 234, 0.18) !important;
+
+  /* 恢复圣诞松枝 */
+  background-image: url("https://raw.githubusercontent.com/zhouyh223-star/moodle-theme/main/images/christmas-garland.svg") !important;
+
+  background-repeat: no-repeat !important;
+  background-size: 100% 42px !important;
+  background-position: left bottom !important;
+
+  /* 为灯串预留空间 */
+  padding-bottom: 38px !important;
+
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* 去除内部白色背景及原来的横线 */
+.secondary-navigation .navigation,
+.secondary-navigation .moremenu,
+.secondary-navigation .nav-tabs {
+  background: transparent !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+/* 避免旧装饰图层冲突 */
+.secondary-navigation::before,
+.secondary-navigation::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* 小窗口适配 */
+@media (max-width: 700px) {
+  .secondary-navigation {
+    padding-bottom: 32px !important;
+    background-size: 100% 38px !important;
+  }
+}
+
+
+
+/* ===== 简洁课程导航栏 ===== */
+
+
+/* 隐藏装饰，但保留原来的高度 */
+.secondary-navigation {
+  background-image: none !important;
+  padding-bottom: 38px !important;
+
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* 隐藏导航栏内部横线 */
+.secondary-navigation .navigation,
+.secondary-navigation .moremenu,
+.secondary-navigation .nav-tabs {
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+.secondary-navigation .navigation,
+.secondary-navigation .moremenu,
+.secondary-navigation .nav-tabs,
+.secondary-navigation .nav-link {
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+.secondary-navigation::before,
+.secondary-navigation::after {
+  content: none !important;
+  display: none !important;
+}
+
+
+
+
+/* 课程标题：圣诞鹿角帽 */
+
+#page-header .page-header-headings h1::before {
+  content: "" !important;
+  display: inline-block !important;
+
+  width: 92px !important;
+  height: 64px !important;
+  margin-right: 10px !important;
+  vertical-align: -14px !important;
+
+  background: url("https://raw.githubusercontent.com/zhouyh223-star/moodle-theme/main/images/santa-hat.png")
+    center / contain no-repeat !important;
+
+  transform: rotate(5deg);
+  transform-origin: center;
+
+  font-size: 0 !important;
+  line-height: 1 !important;
+}

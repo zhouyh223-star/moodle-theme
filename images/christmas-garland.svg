@@ -1,36 +1,60 @@
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 54">
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1800 54"
+     preserveAspectRatio="none">
 
-  <!-- 柔和弯曲的枝条 -->
-  <path d="M0 16 C38 12 74 13 108 17
-       S177 22 213 16
-       S287 12 322 17
-       S390 21 428 16
-       S507 14 542 17
-       S575 15 600 16" fill="none" stroke="#65584c" stroke-width="1.55" stroke-linecap="round"></path>
+  <defs>
+    <g id="garland">
 
-  <!-- 稀疏的手绘松针 -->
-  <g fill="none" stroke="#61775a" stroke-width="1.55" stroke-linecap="round">
-    <path d="M30 15l18-11m-12 7-4-8m7 6 0-8m4 5 5-8m-10 13-10 1"></path>
-    <path d="M170 18l22-14m-14 9-5-8m10 5 0-8m5 5 6-7m-13 13-11 1"></path>
-    <path d="M308 16l22-12m-15 8-4-8m10 5 0-8m5 5 5-7m-10 12-12 1"></path>
-    <path d="M446 16l20-13m-13 8-4-7m10 5 0-8m5 6 5-7m-12 13-10 1"></path>
-    <path d="M567 16l18-11m-12 8-4-7m9 4 0-8m4 6 5-7"></path>
-  </g>
+      <!-- 连续的手绘枝条 -->
+      <path
+        d="M0 16 C38 12 74 13 108 17
+           S177 22 213 16
+           S287 12 322 17
+           S390 21 428 16
+           S507 14 542 17
+           S575 15 600 16"
+        fill="none"
+        stroke="#65584c"
+        stroke-width="1.55"
+        stroke-linecap="round"/>
 
-  <!-- 灯泡短线 -->
-  <g stroke="#6c5e52" stroke-width="1.2">
-    <path d="M92 16v7 M196 17v7 M291 16v7
-             M392 17v7 M491 15v7 M576 17v7"></path>
-  </g>
+      <!-- 细松针 -->
+      <g fill="none"
+         stroke="#61775a"
+         stroke-width="1.55"
+         stroke-linecap="round">
 
-  <!-- 马卡龙色小灯泡 -->
-  <g stroke="#a48576" stroke-width=".8">
-    <ellipse cx="92" cy="30" rx="4.6" ry="7.5" fill="#e9a5a6"></ellipse>
-    <ellipse cx="196" cy="31" rx="4.6" ry="7.5" fill="#f3d28b"></ellipse>
-    <ellipse cx="291" cy="30" rx="4.6" ry="7.5" fill="#b4c9e8"></ellipse>
-    <ellipse cx="392" cy="31" rx="4.6" ry="7.5" fill="#bad4ab"></ellipse>
-    <ellipse cx="491" cy="29" rx="4.6" ry="7.5" fill="#e9a5a6"></ellipse>
-    <ellipse cx="576" cy="31" rx="4.6" ry="7.5" fill="#f3d28b"></ellipse>
-  </g>
+        <path d="M30 15l18-11m-12 7-4-8m7 6 0-8m4 5 5-8m-10 13-10 1"/>
+        <path d="M170 18l22-14m-14 9-5-8m10 5 0-8m5 5 6-7m-13 13-11 1"/>
+        <path d="M308 16l22-12m-15 8-4-8m10 5 0-8m5 5 5-7m-10 12-12 1"/>
+        <path d="M446 16l20-13m-13 8-4-7m10 5 0-8m5 6 5-7m-12 13-10 1"/>
+        <path d="M567 16l18-11m-12 8-4-7m9 4 0-8m4 6 5-7"/>
+      </g>
+
+      <!-- 灯泡连接线 -->
+      <g stroke="#6c5e52" stroke-width="1.2">
+        <path d="M92 16v7 M196 17v7
+                 M291 16v7 M392 17v7
+                 M491 15v7 M576 17v7"/>
+      </g>
+
+      <!-- 马卡龙灯泡 -->
+      <g stroke="#a48576" stroke-width=".8">
+        <ellipse cx="92" cy="30" rx="4.6" ry="7.5" fill="#e9a5a6"/>
+        <ellipse cx="196" cy="31" rx="4.6" ry="7.5" fill="#f3d28b"/>
+        <ellipse cx="291" cy="30" rx="4.6" ry="7.5" fill="#b4c9e8"/>
+        <ellipse cx="392" cy="31" rx="4.6" ry="7.5" fill="#bad4ab"/>
+        <ellipse cx="491" cy="29" rx="4.6" ry="7.5" fill="#e9a5a6"/>
+        <ellipse cx="576" cy="31" rx="4.6" ry="7.5" fill="#f3d28b"/>
+      </g>
+
+    </g>
+  </defs>
+
+  <!-- 三段连接，组成更长的树枝 -->
+  <use href="#garland" x="0"/>
+  <use href="#garland" x="600"/>
+  <use href="#garland" x="1200"/>
+
 </svg>

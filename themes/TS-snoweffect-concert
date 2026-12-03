@@ -226,3 +226,32 @@ html::after {
   background: #735469 !important;
   color: #ffffff !important;
 }
+
+
+/* ===== Shared photo-theme fix: reveal background behind announcements =====
+   Keep the Moodle layout, card dimensions, theme colors and animations.
+   The outer course section also has its own opaque background in Moodle.
+   These overrides remove only that background and the announcement's fill.
+   Other activities retain their usual readable card backgrounds.
+========================================================================== */
+#page .course-content .section,
+#page .course-content .section .content,
+#page .course-content .course-section {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+#page li.activity.modtype_forum,
+#page li.activity.modtype_forum > .activity-item,
+#page li.activity.modtype_forum .activity-grid,
+#page li.activity.modtype_forum .activity-name-area,
+#page li.activity.modtype_forum .activitytitle {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+#page li.activity.modtype_forum > .activity-item {
+  border-color: transparent !important;
+}

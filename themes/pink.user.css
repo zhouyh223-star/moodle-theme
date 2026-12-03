@@ -1,0 +1,161 @@
+
+/* ========== Waseda Moodle Pink Theme ========== */
+
+/* 1. 主题配色 */
+:root {
+  --bs-primary: #aa527d !important;
+  --bs-primary-rgb: 170, 82, 125 !important;
+  --bs-link-color: #aa527d !important;
+  --bs-link-hover-color: #87385f !important;
+}
+
+body, #page {
+  background-color: #fff8fb !important;
+}
+
+.navbar {
+  background-color: #f6dce8 !important;
+  position: relative !important;
+  min-height: 80px !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+.drawer, .drawercontent {
+  background-color: #fbeaf2 !important;
+}
+
+.card {
+  background-color: #ffffff !important;
+  border-color: #edd8e2 !important;
+  border-radius: 12px !important;
+}
+
+a:not(.btn),
+.navbar .nav-link {
+  color: #aa527d !important;
+}
+
+.btn-primary {
+  background-color: #aa527d !important;
+  border-color: #aa527d !important;
+  color: white !important;
+}
+
+.list-group-item.active,
+.nav-link.active {
+  background-color: #efc9dc !important;
+  color: #754158 !important;
+}
+
+
+/* ========== 2. 手绘风黑色横线 ========== */
+
+.navbar::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 10px;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 10'%3E%3Cpath d='M0 6 Q36 4 68 6 T137 6 Q173 3 207 5 T276 5 Q312 8 343 5 T413 6 Q447 4 480 6' fill='none' stroke='%23211b20' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E");
+
+  background-repeat: repeat-x;
+  background-size: 480px 10px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+
+/* ========== 3. 左侧 Logo ========== */
+
+.navbar .navbar-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  overflow: visible !important;
+  text-decoration: none !important;
+}
+
+/* 隐藏 WM 原始 Logo */
+.navbar .navbar-brand img {
+  display: none !important;
+}
+
+/* 崩溃小人 + 电脑 */
+.navbar .navbar-brand::before {
+  content: "" !important;
+  display: block !important;
+
+  width: 130px !important;
+  height: 70px !important;
+  flex-shrink: 0 !important;
+
+  background-image: url("https://raw.githubusercontent.com/zhouyh223-star/moodle-theme/main/%E2%80%9CIMG_8325%E2%80%9D%E3%81%AE%E8%83%8C%E6%99%AF%E3%81%8B%E3%82%99%E5%89%8A%E9%99%A4%E3%81%95%E3%82%8C%E3%81%BE%E3%81%97%E3%81%9F.png");
+
+  background-size: contain !important;
+  background-position: center bottom !important;
+  background-repeat: no-repeat !important;
+
+  transform-origin: center bottom;
+}
+
+/* Waseda 手写文字 */
+.navbar .navbar-brand::after {
+  content: "Waseda" !important;
+  display: block !important;
+
+  background: none !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+
+  font-family: "Chalkboard SE",
+               "Comic Sans MS",
+               cursive !important;
+  font-size: 30px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px !important;
+
+  color: #aa527d !important;
+  white-space: nowrap !important;
+  transform: rotate(-2deg);
+}
+
+
+/* ========== 4. 小人崩溃抖动 ========== */
+
+.navbar .navbar-brand:hover::before {
+  animation: moodle-panic 0.14s
+             ease-in-out infinite !important;
+}
+
+@keyframes moodle-panic {
+  0%, 100% {
+    transform: translate(-3px, 0)
+               rotate(-1.5deg);
+  }
+
+  50% {
+    transform: translate(3px, 1px)
+               rotate(1.5deg);
+  }
+}
+
+/* 窗口较窄时隐藏 Waseda */
+@media (max-width: 900px) {
+  .navbar .navbar-brand::after {
+    display: none !important;
+  }
+}
+
+/* 尊重系统减少动态效果设置 */
+@media (prefers-reduced-motion: reduce) {
+  .navbar .navbar-brand:hover::before {
+    animation: none !important;
+  }
+}
+

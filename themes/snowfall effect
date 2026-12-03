@@ -1,0 +1,65 @@
+
+/* ===== Taylor Snowfall Effect ===== */
+
+/* 两层雪花共同设置 */
+html::before,
+html::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-repeat: repeat;
+}
+
+/* 第一层：较近、较清晰的雪 */
+html::before {
+  background-image:
+    radial-gradient(2px 2px at 35px 40px,
+      white 90%, transparent),
+    radial-gradient(3px 3px at 160px 120px,
+      white 90%, transparent),
+    radial-gradient(2px 2px at 90px 220px,
+      white 90%, transparent),
+    radial-gradient(3px 3px at 210px 270px,
+      white 90%, transparent);
+
+  background-size: 240px 300px;
+  opacity: 0.65;
+  animation: snow-near 15s linear infinite;
+}
+
+/* 第二层：更远、模糊的雪 */
+html::after {
+  background-image:
+    radial-gradient(4px 4px at 70px 80px,
+      white 80%, transparent),
+    radial-gradient(3px 3px at 290px 200px,
+      white 80%, transparent),
+    radial-gradient(4px 4px at 180px 360px,
+      white 80%, transparent);
+
+  background-size: 380px 420px;
+  opacity: 0.35;
+  filter: blur(1px);
+  animation: snow-far 23s linear infinite;
+}
+
+/* 雪花向下飘落 */
+@keyframes snow-near {
+  from { background-position: 0 0; }
+  to   { background-position: 0 900px; }
+}
+
+@keyframes snow-far {
+  from { background-position: 0 0; }
+  to   { background-position: 0 840px; }
+}
+
+/* 系统开启减少动态效果时停止飘雪 */
+@media (prefers-reduced-motion: reduce) {
+  html::before,
+  html::after {
+    animation: none !important;
+  }
+}

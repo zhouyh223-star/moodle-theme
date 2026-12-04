@@ -255,3 +255,61 @@ html::after {
 #page li.activity.modtype_forum > .activity-item {
   border-color: transparent !important;
 }
+
+
+/* ===== Shared photo-theme fix: assignment text readability =====
+   Keep photo backgrounds on the page, not inside the text editor.
+   Match the theme palette; leave other status colors unchanged.
+================================================================ */
+.tox .tox-edit-area,
+.tox .tox-edit-area__iframe {
+  background: #fffdfa !important;
+  border: none !important;
+  outline: none !important;
+}
+
+.tox .tox-edit-area::before,
+.tox .tox-edit-area::after {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* TinyMCE iframe: override the theme's global html/body photo. */
+html:has(body#tinymce),
+body#tinymce.mce-content-body {
+  background: #fffdfa !important;
+  background-image: none !important;
+  color: #51424e !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Do not render decorative snowfall/confetti inside the editor iframe. */
+html:has(body#tinymce)::before,
+html:has(body#tinymce)::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Online text submission: collapsed and expanded previews. */
+td.cell:has([class*="summary_assignsubmission_onlinetext_"]),
+td.cell:has([class*="full_assignsubmission_onlinetext_"]) {
+  background: rgba(255, 253, 250, 0.95) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #51424e !important;
+}
+
+[class*="summary_assignsubmission_onlinetext_"],
+[class*="full_assignsubmission_onlinetext_"] {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Submitted and early-submission states: remove green fill only. */
+td.submissionstatussubmitted,
+td.earlysubmission {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}

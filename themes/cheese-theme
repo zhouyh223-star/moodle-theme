@@ -292,3 +292,50 @@ body,
   background: transparent !important;
   box-shadow: none !important;
 }
+
+/* 编辑器背景及边框修复 */
+.tox .tox-edit-area,
+.tox .tox-edit-area__iframe {
+    background: #fffaf0 !important;
+    border: none !important;
+    outline: none !important;
+}
+
+/* 消除蓝色焦点边框 */
+.tox .tox-edit-area::before,
+.tox .tox-edit-area::after {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* 编辑器内部背景统一 */
+html:has(body#tinymce),
+body#tinymce.mce-content-body {
+    background: #fff2d5 !important;
+    background-image: none !important;
+    color: #292929 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+/* 作业提交后的在线文本预览 */
+td.cell:has([class*="summary_assignsubmission_onlinetext_"]),
+td.cell:has([class*="full_assignsubmission_onlinetext_"]) {
+    background: rgba(255, 250, 240, 0.95) !important;
+    background-image: none !important;
+    color: #292929 !important;
+}
+
+/* 防止内部容器重复叠加背景 */
+[class*="summary_assignsubmission_onlinetext_"],
+[class*="full_assignsubmission_onlinetext_"] {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+/* 已提交状态、提前提交时间：透明背景 */
+td.submissionstatussubmitted,
+td.earlysubmission {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
